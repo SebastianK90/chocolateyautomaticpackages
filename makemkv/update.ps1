@@ -16,7 +16,7 @@ function global:au_GetLatest {
 
     $re      = 'Setup_MakeMKV.*.exe'
     $url     = $download_page.links | ? href -match $re | select -First 1 -expand href
-    $url32   = 'https://www.makemkv.com' + $url
+    $url32   = [Uri]::new([Uri]$releases, $url).AbsoluteUri
     $version = [regex]::match(($url -split '\/'),'[0-9]+(\.[0-9]+)*').value
 
     return @{ URL32 = $url32; Version = $version }
